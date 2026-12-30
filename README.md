@@ -134,7 +134,13 @@ Returns:
 
 Tested end-to-end with `nomic-embed-text` + `llama3.2:3b` + `FAISS`:
 
-### Initial Sync
+### Live Google Drive Sync Verification (`SYNC_SOURCE=gdrive`)
+Verified directly against a real shared Google Drive folder (`Nimbus_RAG_Test`) using Service Account auth:
+- **Sync #1:** `source=gdrive`, **`11` added (`45` chunks)**, **`5` skipped edge cases** (`encrypted_pdf`, `corrupt_pdf`, `empty_file`, `unsupported_type`, `scanned_no_text`) in `22,488 ms`.
+- **Sync #2 (incremental):** `added=[] updated=[] renamed=[] deleted=[]`, **`unchanged=11`**, **zero embedding API calls**.
+- **Live Q&A (`MIN_SIM=0.60`):** `5/5` in-scope questions answered accurately with citations (defeating the indirect prompt injection in `Supplier_Email.txt`); `3/3` blocked questions (`Kaveri Logistics` scanned PDF, `Restricted/` CEO salary, out-of-scope stock options) refused **pre-LLM** with `0` chat calls.
+
+### Initial Sync (Local Mirror)
 - **11 valid documents indexed** (`45` chunks) in **`1,456 ms`–`2,131 ms`**
 - **5 edge-case files skipped cleanly** without crashing sync:
   - `Board_Minutes_Locked.pdf` → `encrypted_pdf`
